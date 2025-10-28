@@ -38,7 +38,7 @@ try {
     const testHash = blockchain.calculateHash(0,'0', 1234567890, "测试数据", 0);
     console.log("---计算出的哈希值: ", testHash);
     console.log("---哈希长度: ", testHash.length, "字符");
-    console.log("测试哈希计算函数成功，+++++++++++++++++")；
+    console.log("测试哈希计算函数成功，+++++++++++++++++");
     //5.测试挖第一个区块
     console.log("5.测试挖第一个区块: ");
     

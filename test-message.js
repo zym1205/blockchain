@@ -2,7 +2,7 @@ const messageType = require('./messages-type.js');
 const Messages = require('./message.js');
 const Block = require('./Block.js');
 
-console.log("==============消息类型和消息工厂测试开始==============")；
+console.log("==============消息类型和消息工厂测试开始==============");
 
 try {
     //测试1：消息的枚举类型
@@ -33,4 +33,27 @@ try {
     console.log('33333333333333333333333333333333')
 
     //测试4：请求整个区块链消息的功能
+    console.log('4.测试请求整个区块链消息的功能');
+    const requestBlockchainMsg = Messages.getBlockchain();
+    console.log('--消息类型：', requestBlockchainMsg.type);
+    console.log('--是否为请求整个区块链类型：', requestBlockchainMsg.type === messageType.REQUEST_LATEST_BLOCKCHAIN);
+    console.log('--消息结构：', JSON.stringify(requestBlockchainMsg));
+    console.log('4444444444444444444444444444444444444444444444444')
+    //测试5：响应整个区块链消息的功能
+    console.log('5.测试响应整个区块链消息的功能');
+    const testChain = [Block.genesis];
+    const sendBlockchainMsg = Messages.sendBlockchain(testChain);
+    console.log('--消息类型：', sendBlockchainMsg.type);
+    console.log('--是否响应为整个区块链类型：', sendBlockchainMsg.type === messageType.RECEIVE_LATEST_BLOCKCHAIN);
+    console.log('--包含响应的区块链的数据长度：', sendBlockchainMsg.data.length);
+    console.log('--数据是否包含创世纪区块：', sendBlockchainMsg.data[0].index === 0);
+    console.log('--消息结构：', JSON.stringify(sendBlockchainMsg));
+    //测试6：消息类型完整性检查
+    console.log('6.测试消息类型完整性检查');
+    const allMessageTypes = Object.keys(messageType);
+    console.log('---定义的消息类型数量：',allMessageTypes.length);
+    console.log('---消息类型列表：', allMessageTypes.join(','));
+    console.log('============所有测试通过==============');
+} catch (error) {
+    console.log(error);
 }

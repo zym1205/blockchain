@@ -5,7 +5,7 @@ const {
     REQUEST_LATEST_BLOCKCHAIN,
     RECEIVE_LATEST_BLOCKCHAIN,
 } = messageType;
-class Message {
+class Messages {
 
     //请求最新区块的消息函数
     static getLatestBlock() {
